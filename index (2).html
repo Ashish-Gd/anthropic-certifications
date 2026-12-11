@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fbf2e8" />
+    <title>Anthropic Credentials | Ashish Gadhave</title>
+    <style>
+      :root {
+        --bg: #fbf2e8;
+        --ink: #171513;
+        --muted: #655b55;
+        --orange: #e66f37;
+        --line: #efd8c3;
+        --card: #fffaf4;
+        --peach: #f8dfca;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 100% 14%, #f6d2b9 0, transparent 34%),
+          radial-gradient(ellipse at 0 70%, #fff8ef 0, transparent 42%),
+          var(--bg);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      main {
+        max-width: 1440px;
+        margin: auto;
+        padding: 48px 4.3% 28px;
+      }
+      .hero {
+        min-height: 440px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 2;
+        padding: 14px 0 26px;
+      }
+      h1 {
+        font-size: clamp(62px, 7.4vw, 104px);
+        line-height: 0.88;
+        letter-spacing: -0.075em;
+        margin: 0 0 26px;
+        font-weight: 800;
+      }
+      h1 span {
+        display: block;
+        color: var(--orange);
+        font-family: Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -0.07em;
+      }
+      .tagline {
+        font-size: clamp(20px, 2.1vw, 29px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        margin: 0 0 14px;
+      }
+      .description {
+        font-size: 18px;
+        line-height: 1.5;
+        color: #514943;
+        margin: 0;
+        max-width: 500px;
+      }
+      .statbar {
+        margin-top: 27px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        background: #f8dfca;
+        border-radius: 24px;
+        padding: 13px 20px;
+        width: max-content;
+        max-width: 100%;
+      }
+      .statnum {
+        font-size: 47px;
+        font-weight: 800;
+        line-height: 1;
+        color: #a95028;
+        letter-spacing: -0.06em;
+      }
+      .statlabel {
+        font-size: 13px;
+        line-height: 1.3;
+        font-weight: 600;
+      }
+      .statsep {
+        height: 45px;
+        width: 1px;
+        background: #bd8c6b;
+        margin: 0 8px;
+      }
+      .issuer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .issuer small {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        margin-top: 3px;
+      }
+      .asterisk {
+        color: var(--orange);
+        font-size: 45px;
+        line-height: 1;
+      }
+      .art {
+        height: 420px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .art .circle {
+        position: absolute;
+        width: 440px;
+        height: 440px;
+        border-radius: 50%;
+        right: -55px;
+        top: 0;
+        background: linear-gradient(135deg, #f7b58e, #e97942 60%, #c9572e);
+      }
+      .art .black-swoosh {
+        position: absolute;
+        width: 360px;
+        height: 240px;
+        left: 0;
+        bottom: 0;
+        background: #211d1a;
+        border-radius: 65% 35% 60% 40%;
+        transform: rotate(-33deg);
+      }
+      .ray {
+        position: absolute;
+        width: 54px;
+        height: 190px;
+        background: #e97842;
+        border-radius: 60px 60px 8px 8px;
+        z-index: 1;
+        top: 5px;
+        left: 53%;
+        transform-origin: 50% 100%;
+      }
+      .ray.r1 {
+        transform: rotate(-62deg) translateY(-10px);
+      }
+      .ray.r2 {
+        transform: rotate(-31deg) translateY(-12px);
+      }
+      .ray.r3 {
+        transform: rotate(0deg) translateY(-15px);
+      }
+      .ray.r4 {
+        transform: rotate(31deg) translateY(-12px);
+      }
+      .ray.r5 {
+        transform: rotate(62deg) translateY(-10px);
+      }
+      .claude {
+        position: relative;
+        z-index: 3;
+        background: #fff8ef;
+        border: 1px solid #f2ddca;
+        border-radius: 22px;
+        padding: 24px 34px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        box-shadow: 0 24px 55px #4a291f38;
+        transform: rotate(-9deg) translate(12px, 34px);
+      }
+      .claude .asterisk {
+        font-size: 54px;
+      }
+      .claude strong {
+        font:
+          56px Georgia,
+          serif;
+        letter-spacing: -0.06em;
+      }
+      .cert-section {
+        margin-top: 4px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .cert {
+        min-height: 133px;
+        border: 1px solid var(--line);
+        background: rgba(255, 250, 244, 0.76);
+        border-radius: 13px;
+        padding: 17px 15px 13px;
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        gap: 10px;
+        box-shadow: 0 2px 5px #6b41200a;
+        transition: 0.18s ease;
+      }
+      .cert:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px #6b412016;
+        border-color: #dfa982;
+      }
+      .cert-mark {
+        font-size: 38px;
+        line-height: 1;
+        color: var(--orange);
+        padding-top: 2px;
+      }
+      .cert h2 {
+        font-size: 15px;
+        line-height: 1.25;
+        margin: 2px 0 5px;
+        font-weight: 750;
+        letter-spacing: -0.025em;
+      }
+      .meta {
+        font-size: 12px;
+        line-height: 1.45;
+        color: #5e554f;
+      }
+      .cert-bottom {
+        grid-column: 2;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin-top: 0;
+      }
+      .view {
+        display: inline-block;
+        text-decoration: none;
+        background: #1d1a18;
+        color: white;
+        border-radius: 30px;
+        padding: 8px 17px;
+        font-size: 12px;
+        font-weight: 700;
+        min-width: 144px;
+        text-align: center;
+      }
+      .view:hover {
+        background: var(--orange);
+      }
+      .view.placeholder {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .cert.wide {
+        grid-column: 1/-1;
+        min-height: 95px;
+        grid-template-columns: 40px 1fr auto;
+        align-items: center;
+      }
+      .cert.wide .cert-bottom {
+        grid-column: 3;
+        grid-row: 1;
+        min-width: 230px;
+      }
+      .about {
+        margin: 30px -2.3% 0;
+        padding: 30px 28px;
+        min-height: 190px;
+        border-radius: 28px;
+        background: linear-gradient(110deg, #f8e3d1, #fff0e2 70%, #f7d9c1);
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 35px;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .about:after {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 210px;
+        right: -50px;
+        bottom: -115px;
+        border-radius: 50%;
+        background: #e77b43;
+        box-shadow:
+          -65px -5px 0 12px #f3c5a4,
+          -130px 24px 0 8px #24201d;
+      }
+      .about-copy {
+        position: relative;
+        z-index: 1;
+        border-right: 1px solid #d7a17d;
+        padding-right: 32px;
+      }
+      .about h2 {
+        font:
+          42px Georgia,
+          serif;
+        letter-spacing: -0.05em;
+        margin: 0 0 10px;
+      }
+      .about p {
+        font-size: 14px;
+        line-height: 1.55;
+        margin: 0;
+        color: #403832;
+        max-width: 620px;
+      }
+      .about .note {
+        margin-top: 8px;
+        font-style: italic;
+      }
+      .about-stats {
+        display: flex;
+        gap: 32px;
+        position: relative;
+        z-index: 1;
+      }
+      .about-stat {
+        min-width: 82px;
+      }
+      .about-stat b {
+        font-size: 29px;
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 400;
+      }
+      .about-stat span {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 4px 0;
+        font-size: 12px;
+        color: #655b55;
+      }
+      footer strong {
+        font-size: 17px;
+        letter-spacing: 0.07em;
+        color: #211d1a;
+      }
+      footer a {
+        color: inherit;
+        text-decoration: none;
+        margin-left: 18px;
+      }
+      @media (max-width: 900px) {
+        main {
+          padding: 30px 4% 22px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .hero-copy {
+          padding-bottom: 0;
+        }
+        .art {
+          height: 290px;
+        }
+        .art .circle {
+          width: 310px;
+          height: 310px;
+          right: 8%;
+        }
+        .art .black-swoosh {
+          width: 270px;
+          height: 170px;
+          left: 12%;
+        }
+        .ray {
+          left: 52%;
+          height: 140px;
+          width: 42px;
+        }
+        .claude {
+          transform: rotate(-9deg) translate(12px, 22px) scale(0.85);
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .about {
+          margin-left: 0;
+          margin-right: 0;
+        }
+      }
+      @media (max-width: 560px) {
+        main {
+          padding: 25px 15px 20px;
+        }
+        h1 {
+          font-size: 59px;
+        }
+        .description {
+          font-size: 15px;
+        }
+        .statbar {
+          gap: 11px;
+          padding: 11px 13px;
+        }
+        .statnum {
+          font-size: 39px;
+        }
+        .issuer {
+          font-size: 14px;
+        }
+        .art {
+          height: 235px;
+        }
+        .art .circle {
+          width: 245px;
+          height: 245px;
+          right: 1%;
+        }
+        .art .black-swoosh {
+          width: 210px;
+          height: 135px;
+          left: 2%;
+        }
+        .ray {
+          height: 112px;
+          width: 34px;
+        }
+        .claude {
+          padding: 17px 22px;
+          transform: rotate(-9deg) translate(8px, 20px) scale(0.72);
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 9px;
+        }
+        .cert {
+          min-height: 125px;
+        }
+        .cert.wide {
+          grid-column: auto;
+          grid-template-columns: 40px 1fr;
+          min-height: 125px;
+        }
+        .cert.wide .cert-bottom {
+          grid-column: 2;
+          grid-row: auto;
+          min-width: 0;
+        }
+        .about {
+          grid-template-columns: 1fr;
+          padding: 23px 20px;
+          gap: 20px;
+        }
+        .about-copy {
+          border-right: 0;
+          border-bottom: 1px solid #d7a17d;
+          padding: 0 0 20px;
+        }
+        .about h2 {
+          font-size: 35px;
+        }
+        .about-stats {
+          gap: 15px;
+        }
+        .about-stat {
+          min-width: 0;
+        }
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        footer a {
+          margin: 0 15px 0 0;
+        }
+      }
+
+      /* Additional responsive refinements for tablets, small phones and wide displays. */
+      img,
+      svg {
+        max-width: 100%;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      main {
+        width: 100%;
+      }
+      @media (min-width: 1500px) {
+        main {
+          max-width: 1560px;
+        }
+        .grid {
+          gap: 16px;
+        }
+        .cert {
+          min-height: 148px;
+          padding: 20px;
+        }
+      }
+      @media (min-width: 561px) and (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .art {
+          height: 260px;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .cert.wide {
+          grid-column: 1 / -1;
+        }
+        .about {
+          grid-template-columns: 1fr;
+        }
+        .about-copy {
+          border-right: 0;
+          border-bottom: 1px solid #d7a17d;
+          padding: 0 0 20px;
+        }
+      }
+      @media (max-width: 380px) {
+        main {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+        h1 {
+          font-size: clamp(45px, 14vw, 55px);
+        }
+        .description {
+          font-size: 14px;
+        }
+        .statbar {
+          width: 100%;
+          gap: 8px;
+          padding: 10px;
+        }
+        .statnum {
+          font-size: 34px;
+        }
+        .statlabel {
+          font-size: 10px;
+        }
+        .issuer {
+          font-size: 12px;
+          gap: 5px;
+        }
+        .issuer .asterisk {
+          font-size: 30px !important;
+        }
+        .cert {
+          grid-template-columns: 32px minmax(0, 1fr);
+          padding: 14px 12px;
+        }
+        .cert-mark {
+          font-size: 30px;
+        }
+        .cert h2 {
+          font-size: 14px;
+        }
+        .cert-bottom {
+          grid-column: 2;
+        }
+        .view {
+          min-width: 0;
+        }
+        .about-stats {
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .about-stat span {
+          font-size: 11px;
+        }
+        footer {
+          font-size: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Anthropic<span>Credentials</span></h1>
+          <p class="tagline">Learning. Building. Exploring AI.</p>
+          <p class="description">
+            A collection of 13 Anthropic certifications completed through
+            Skilljar.
+          </p>
+          <div class="statbar">
+            <div class="statnum">13</div>
+            <div class="statlabel">CERTIFICATIONS<br />COMPLETED</div>
+            <div class="statsep"></div>
+            <div class="issuer">
+              <span class="asterisk">✳</span
+              ><span>Anthropic<small>ISSUER</small></span>
+            </div>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="circle"></div>
+          <div class="black-swoosh"></div>
+          <i class="ray r1"></i><i class="ray r2"></i><i class="ray r3"></i
+          ><i class="ray r4"></i><i class="ray r5"></i>
+          <div class="claude">
+            <span class="asterisk"><b>✳</b></span><strong>Claude</strong>
+          </div>
+        </div>
+      </section>
+      <section class="cert-section">
+        <div class="grid" id="certificates"></div>
+      </section>
+      <section class="about">
+        <div class="about-copy">
+          <h2>About My Journey</h2>
+          <p>
+            Through these 13 certifications, I've deepened my understanding of
+            Claude, explored agentic workflows, and gained practical skills in
+            building with Anthropic's AI systems.
+          </p>
+          <p class="note">Always learning. Always building.</p>
+        </div>
+      </section>
+      <footer>
+        <strong>ANTHROPIC</strong
+        ><span>A personal certification portfolio by Ashish Gadhave</span
+        ><span
+          ><a
+            href="https://www.linkedin.com/in/ashishgadhave/"
+            target="_blank"
+            rel="noreferrer"
+            >LinkedIn</a
+          ><a
+            href="https://github.com/Ashish-Gd"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub</a
+          ></span
+        >
+      </footer>
+    </main>
+    <script>
+      // Add your real certificate titles, dates and Skilljar URLs here.
+const certificates = [
+        {
+          name: "Claude agent skills",
+          date: "March 11, 2026",
+          url: "https://academy.claude.com/verify/969ca19d50d54931991d62325717432e",
+        },
+        {
+          name: "Model Context Protocol",
+          date: "March 11, 2026",
+          url: "https://academy.claude.com/verify/eb859295030388cdd4645908e4deadca",
+        },
+        {
+          name: "Model Context Protocol: Advanced topics",
+          date: "March 11, 2026",
+          url: "https://academy.claude.com/verify/e6bd1e08da45a815cc0f3a100ec4d339",
+        },
+        {
+          name: "AI Fluency: Framework and foundations",
+          date: "March 11, 202",
+          url: "https://academy.claude.com/verify/40d5c512b957992360a78d25d09aa297",
+        },
+        {
+          name: "Building effective human-agent teams",
+          date: "December 11, 2026",
+          url: "https://academy.claude.com/verify/7e4a38e8a0c4eb0bedd35cc89e35ee06",
+        },
+        {
+          name: "Claude Code in action",
+          date: "March 11, 2026",
+          url: "https://academy.claude.com/verify/ae13c01dfff5d1b4e8d735905f69b51e",
+        },
+        {
+          name: "Claude on Google Cloud",
+          date: "March 11, 2026",
+          url: "https://academy.claude.com/verify/d97ca480b7720f297c1083d8e2a76432",
+        },
+        {
+          name: "Claude with Amazon Bedrock",
+          date: "December 11, 2026",
+          url: "https://academy.claude.com/verify/55b3d2150eee2a2b8c51afc905288f94",
+        },
+        {
+          name: "Building with the Claude API",
+          date: "March 11, 2026",
+          url: "https://academy.claude.com/verify/35e0c56ced7d4d77d6e4d0cba70ba13c",
+        },
+        {
+          name: "Claude 101",
+          date: "March 11, 202",
+          url: "https://academy.claude.com/verify/30f469012308e0e92d6ab80cc8664914",
+        },
+        {
+          name: "AI Fluency for students",
+          date: "March 11, 2026",
+          url: "https://academy.claude.com/verify/a3026d842519253a3d74365ed489cd2b",
+        },
+        {
+          name: "AI Fluency for educators",
+          date: "March 11, 2026",
+          url: "https://academy.claude.com/verify/eb5752f1fe569cb8818880d7000bef44",
+        },
+      ];
+      document.getElementById("certificates").innerHTML = certificates
+        .map(
+          (c, i) => `
+ <article class="cert ${i === 12 ? "wide" : ""}">
+  <div class="cert-mark" aria-hidden="true"><b>✳</b></div>
+  <div><h2>${c.name}</h2><div class="meta">Anthropic · Skilljar<br>${c.date}</div></div>
+  <div class="cert-bottom">${c.url ? `<a class="view" href="${c.url}" target="_blank" rel="noreferrer">View Certificate ↗</a>` : `<span class="view placeholder">wheres the link bro ↗</span>`}</div>
+ </article>`,
+        )
+        .join("");
+    </script>
+  </body>
+</html>
